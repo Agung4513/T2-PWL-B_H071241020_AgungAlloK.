@@ -1,23 +1,31 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
+from typing import Optional
 
-class ItemResponse(BaseModel):
+class ItemBase(BaseModel):
+    title: str
+    description: Optional[str] = None
+
+class ItemCreate(ItemBase):
+    pass
+
+class ItemResponse(ItemBase):
     id: int
-    title: str
-    description: str | None = None
+    model_config = ConfigDict(from_attributes=True)
 
-    class Config:
-        orm_mode = True 
+class UserBase(BaseModel):
+    username: str
+    role: str = "user"
 
-from pydantic import BaseModel
+class UserCreate(UserBase):
+    password: str
 
-class ItemCreate(BaseModel):
-    title: str
-    description: str
-
-class ItemResponse(BaseModel):
+class UserResponse(UserBase):
     id: int
-    title: str
-    description: str
+    model_config = ConfigDict(from_attributes=True)
 
-    class Config:
-        orm_mode = True 
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    username: Optional[str] = None
